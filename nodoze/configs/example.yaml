@@ -1,0 +1,54 @@
+neo4j:
+  uri: bolt://127.0.0.1:7687
+  database: neo4j
+  user: null
+  password: null
+  node_label: TraceNode
+
+postgres:
+  host: 127.0.0.1
+  port: 5432
+  database: provenance
+  user: postgres
+  password: null
+  incident_strategy: adjacency_store
+
+score:
+  mode: node_proxy
+  normalization: quantile
+  quantile: 0.99
+  score_min: 0.0
+  missing_score: 0.0
+  edge_formula: noisy_or
+  path_length_beta: 0.25
+  alert_top_k_paths: 5
+
+detection:
+  threshold: 0.5
+
+expansion:
+  backend: event
+  mode: directed
+  max_hops: 4
+  lookback_ns: 1800000000000
+  lookahead_ns: 600000000000
+  max_events_per_hop: 5000
+  max_total_events: 50000
+  max_nodes: 0
+  batch_size: 250
+  cpr_heat_first: true
+  cpr_supplement_on_no_attack: true
+
+paths:
+  max_path_length: 5
+  max_backward_paths: 2000
+  max_forward_paths: 2000
+  max_combined_paths: 5000
+  avoid_repeated_entities: true
+
+merge:
+  tau_m: 0.05
+  max_selected_paths: 50
+
+output:
+  dir: outputs

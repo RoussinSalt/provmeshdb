@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+results/
+outputs/
+runs/
+runtime/
+bin/
+*.so
+.env
+*.local.yaml
+/.agents/
+/.codex/
+/.aws/
+.pytest_cache/

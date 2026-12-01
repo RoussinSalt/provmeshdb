@@ -1,0 +1,49 @@
+neo4j:
+  uri: bolt://127.0.0.1:7687
+  user: neo4j
+  password: change-me
+  auth: true
+  database: neo4j
+  node_label: TraceNode
+  rel_type: EVENT
+  index_id_type: int
+  relationship_mode: event
+  order_incident_events: true
+
+# Uncomment to use PostgreSQL instead of Neo4j.
+# postgres:
+#   host: 127.0.0.1
+#   port: 5432
+#   database: provenance
+#   user: postgres
+#   password: change-me
+#   node_label: TraceNode
+#   index_id_type: str
+#   node_index_id_type: int
+#   relationship_mode: event
+#   order_incident_events: true
+
+run:
+  path_thres: 3
+  max_states_per_stage: 4
+  max_ancestor_depth: 128
+  threshold: 454.0
+  stream_batch_size: 10000
+  include_operations: []
+
+candidate:
+  kinds:
+    - external_receive
+    - outbound_external
+    - untrusted_exec
+    - sensitive_read
+    - cleanup_delete
+  limit_per_kind: 200
+  max_candidates: 200
+  lookback_minutes: 30
+  lookahead_minutes: 10
+  max_hops: 3
+  max_events_per_hop: 3000
+  max_total_events: 15000
+  max_nodes: 1160
+  direction: both

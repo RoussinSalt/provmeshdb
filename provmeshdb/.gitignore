@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+bin/
+results/
+result/
+module3_cpr_split_compress/

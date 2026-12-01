@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "query": "Q4",
+  "seed_ids": [
+    "SEED_ID"
+  ],
+  "window": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-01T01:00:00Z"
+  },
+  "direction": "forward",
+  "max_hops": 5,
+  "edge_types": null,
+  "access": {
+    "mode": "risk_first",
+    "normal_expansion": "supplement_all",
+    "probe_normal_expansion": "none",
+    "empty_scope": "frontier",
+    "group_order": [
+      "heat",
+      "normal",
+      "supplement"
+    ],
+    "fallback_schedule": "after_group",
+    "row_merge": "query_order"
+  },
+  "traversal": {
+    "simple_paths": true,
+    "path_filter_stage": "database",
+    "edge_identity": "logical",
+    "visited": {
+      "key": "node",
+      "update": "on_discovery"
+    },
+    "frontier_merge": {
+      "key": "node",
+      "keep": "first",
+      "ties": "first_seen"
+    },
+    "time_bound": {
+      "initial": "window_start",
+      "next": "edge_max"
+    },
+    "cap_policy": "rank_then_truncate",
+    "sql_order": [
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "anomaly_score",
+        "order": "desc"
+      },
+      {
+        "key": "time",
+        "order": "asc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "processing_order": [],
+    "frontier_order": [
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "anomaly_score",
+        "order": "desc"
+      },
+      {
+        "key": "hop",
+        "order": "asc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "parent_binding": "candidate"
+  },
+  "top_k": 30,
+  "candidate_filter": {
+    "exclude_seeds": true,
+    "require_score": true,
+    "min_score": 0.5
+  },
+  "scoring": {
+    "fields": [
+      {
+        "field": "anomaly_score",
+        "weight": 1.0,
+        "missing": 0.0
+      }
+    ],
+    "bonuses": []
+  },
+  "ranking": [
+    {
+      "key": "risk_bucket",
+      "order": "desc"
+    },
+    {
+      "key": "score",
+      "order": "desc"
+    },
+    {
+      "key": "hop",
+      "order": "asc"
+    },
+    {
+      "key": "id",
+      "order": "asc"
+    }
+  ],
+  "candidate_selection": {
+    "strategy": "best_rank",
+    "ranking": [
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "score",
+        "order": "desc"
+      },
+      {
+        "key": "hop",
+        "order": "asc"
+      }
+    ],
+    "ties": "first_seen"
+  },
+  "limits": {
+    "row_limit": 200000,
+    "frontier_cap": 30000,
+    "batch_size": 250,
+    "timeout_seconds": 180,
+    "total_timeout_seconds": null,
+    "candidate_limit": null
+  }
+}

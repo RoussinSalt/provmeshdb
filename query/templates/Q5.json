@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "query": "Q5",
+  "seed_ids": [
+    "SEED_ID_1",
+    "SEED_ID_2"
+  ],
+  "window": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-01T01:00:00Z"
+  },
+  "direction": "forward",
+  "max_hops": 5,
+  "edge_types": null,
+  "access": {
+    "mode": "risk_first",
+    "normal_expansion": "supplement_all",
+    "probe_normal_expansion": "none",
+    "empty_scope": "frontier",
+    "group_order": [
+      "heat",
+      "normal",
+      "supplement"
+    ],
+    "fallback_schedule": "after_group",
+    "row_merge": "query_order"
+  },
+  "traversal": {
+    "simple_paths": true,
+    "path_filter_stage": "database",
+    "edge_identity": "logical",
+    "visited": {
+      "key": "node_mode",
+      "update": "on_discovery"
+    },
+    "frontier_merge": {
+      "key": "node_mode",
+      "keep": "first",
+      "ties": "first_seen"
+    },
+    "time_bound": {
+      "initial": "window_start",
+      "next": "edge_max"
+    },
+    "cap_policy": "rank_then_truncate",
+    "sql_order": [
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "anomaly_score",
+        "order": "desc"
+      },
+      {
+        "key": "time",
+        "order": "asc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "processing_order": [],
+    "frontier_order": [
+      {
+        "key": "max_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "max_score",
+        "order": "desc"
+      },
+      {
+        "key": "sum_score",
+        "order": "desc"
+      },
+      {
+        "key": "hop",
+        "order": "asc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "parent_binding": "candidate"
+  },
+  "selection": {
+    "strategy": "ranked_path_union",
+    "path_budget": 120,
+    "node_budget": 180,
+    "edge_budget": 500,
+    "include_seeds_in_budget": true,
+    "require_new_node": false,
+    "path_score_source": "anomaly_score",
+    "ranking": [
+      {
+        "key": "max_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "max_score",
+        "order": "desc"
+      },
+      {
+        "key": "sum_score",
+        "order": "desc"
+      },
+      {
+        "key": "hop",
+        "order": "asc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "path_dedup": "edge_sequence",
+    "edge_dedup": "identity",
+    "edge_order": "selection"
+  },
+  "evidence": {
+    "level": "summary",
+    "event_budget": null,
+    "scope": "window_intersection",
+    "per_group_row_limit": null,
+    "group_order": "selection",
+    "event_order": [
+      {
+        "key": "time",
+        "order": "asc"
+      },
+      {
+        "key": "edge_id",
+        "order": "asc"
+      }
+    ],
+    "dedup": "event_uuid"
+  },
+  "candidate_selection": {
+    "strategy": "best_rank",
+    "ranking": [
+      {
+        "key": "score",
+        "order": "desc"
+      },
+      {
+        "key": "hop",
+        "order": "asc"
+      }
+    ],
+    "ties": "first_seen"
+  },
+  "output": {
+    "path_limit": 20
+  },
+  "limits": {
+    "row_limit": 200000,
+    "frontier_cap": 30000,
+    "batch_size": 250,
+    "timeout_seconds": 180,
+    "total_timeout_seconds": null,
+    "candidate_limit": null
+  }
+}

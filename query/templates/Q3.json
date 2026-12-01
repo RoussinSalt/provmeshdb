@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "query": "Q3",
+  "seed_ids": [
+    "SOURCE_ID"
+  ],
+  "window": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-01T01:00:00Z"
+  },
+  "edge_types": null,
+  "access": {
+    "mode": "risk_first",
+    "normal_expansion": "on_empty",
+    "probe_normal_expansion": "none",
+    "empty_scope": "batch",
+    "group_order": [
+      "heat",
+      "supplement",
+      "normal"
+    ],
+    "fallback_schedule": "after_batch",
+    "row_merge": "query_order"
+  },
+  "traversal": {
+    "simple_paths": true,
+    "path_filter_stage": "database",
+    "edge_identity": "logical",
+    "visited": {
+      "key": "node",
+      "update": "after_layer_before_cap"
+    },
+    "frontier_merge": {
+      "key": "node_mode",
+      "keep": "min_bound",
+      "ties": "first_seen"
+    },
+    "time_bound": {
+      "initial": "window_start",
+      "next": "edge_max"
+    },
+    "cap_policy": "rank_then_truncate",
+    "sql_order": [
+      {
+        "key": "time",
+        "order": "asc"
+      },
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "anomaly_score",
+        "order": "desc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "processing_order": [],
+    "frontier_order": [],
+    "parent_binding": "state_first"
+  },
+  "stages": [
+    {
+      "direction": "forward",
+      "max_hops": 6,
+      "target": {
+        "ids": [
+          "TARGET_ID"
+        ]
+      },
+      "probe_before_expand": false,
+      "stop": {
+        "mode": "first_hit"
+      },
+      "probe": {
+        "row_limit": 1,
+        "order": [],
+        "scan_batches": "all",
+        "exclude_visited": false,
+        "exclude_path_nodes": false
+      }
+    }
+  ],
+  "witness": {
+    "format": "path",
+    "limit": 1,
+    "dedup": "none"
+  },
+  "output": {
+    "target_hit_limit": null
+  },
+  "limits": {
+    "row_limit": 200000,
+    "frontier_cap": 30000,
+    "batch_size": 250,
+    "timeout_seconds": 180,
+    "total_timeout_seconds": null,
+    "candidate_limit": null
+  },
+  "handoff": {
+    "selection": "first_hit",
+    "time_bound": "inherit"
+  }
+}

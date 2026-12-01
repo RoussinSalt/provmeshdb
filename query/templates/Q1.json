@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "query": "Q1",
+  "seed_ids": [
+    "SEED_ID"
+  ],
+  "window": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-01-01T01:00:00Z"
+  },
+  "direction": "backward",
+  "max_hops": 4,
+  "edge_types": null,
+  "access": {
+    "mode": "risk_first",
+    "normal_expansion": "supplement_all",
+    "probe_normal_expansion": "none",
+    "empty_scope": "frontier",
+    "group_order": [
+      "heat",
+      "normal",
+      "supplement"
+    ],
+    "fallback_schedule": "after_group",
+    "row_merge": "query_order"
+  },
+  "traversal": {
+    "simple_paths": true,
+    "path_filter_stage": "database",
+    "edge_identity": "logical",
+    "visited": {
+      "key": "node",
+      "update": "on_discovery"
+    },
+    "frontier_merge": {
+      "key": "node",
+      "keep": "first",
+      "ties": "first_seen"
+    },
+    "time_bound": {
+      "initial": "window_end",
+      "next": "edge_min"
+    },
+    "cap_policy": "stop_processing_rows",
+    "sql_order": [
+      {
+        "key": "time",
+        "order": "asc"
+      },
+      {
+        "key": "risk_bucket",
+        "order": "desc"
+      },
+      {
+        "key": "anomaly_score",
+        "order": "desc"
+      },
+      {
+        "key": "id",
+        "order": "asc"
+      }
+    ],
+    "processing_order": [],
+    "frontier_order": [],
+    "parent_binding": "candidate"
+  },
+  "target": {
+    "ids": [
+      "TARGET_ID"
+    ]
+  },
+  "probe_before_expand": false,
+  "stop": {
+    "mode": "none"
+  },
+  "witness": {
+    "format": "terminal_edges",
+    "limit": 20,
+    "dedup": "none"
+  },
+  "probe": {
+    "row_limit": 1,
+    "order": [],
+    "scan_batches": "until_hit",
+    "exclude_visited": false,
+    "exclude_path_nodes": false
+  },
+  "output": {
+    "target_hit_limit": null
+  },
+  "limits": {
+    "row_limit": 200000,
+    "frontier_cap": 30000,
+    "batch_size": 250,
+    "timeout_seconds": 180,
+    "total_timeout_seconds": null,
+    "candidate_limit": null
+  }
+}

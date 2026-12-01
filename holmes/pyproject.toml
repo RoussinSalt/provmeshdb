@@ -1,0 +1,13 @@
+[project]
+name = "holmes"
+version = "0.1.0"
+description = "HOLMES attack detection over provenance graphs"
+requires-python = ">=3.10"
+dependencies = [
+  "neo4j>=5.0",
+  "psycopg[binary]>=3.2",
+  "PyYAML>=6.0",
+]
+
+[tool.setuptools]
+packages = ["holmes"]
